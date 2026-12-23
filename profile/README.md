@@ -1,37 +1,54 @@
 # SCALES Ventures
 
-We make two calm apps, and share the tools we built along the way.
+We make calm apps and a story about small dragons, and we share the tools we built along the way.
 
-## Apps
+## Live now
 
-**[Hoard](https://hoard.scales.baby)** is calm payday budgeting for iPhone. See what is still due, what is set aside and what is yours to spend. No account, and no bank login.<br>
-[Get it on the App Store](https://apps.apple.com/app/id6787685706) · [Try the 10 free web calculators](https://hoard.scales.baby)
+### [Nest](https://nest.scales.baby)
 
-**[Nest](https://nest.scales.baby)** keeps your weekly goals, focus sessions and promises inside Claude. It is a remote MCP server with OAuth sign-in, so there is nothing to install. Free during beta.<br>
-[Connect it to Claude](https://nest.scales.baby/docs/) · [Check your own MCP server, free](https://nest.scales.baby/mcp-checker)
+Your weekly goals, focus sessions and promises, inside Claude. Nest is a remote MCP server with OAuth sign-in, so there is nothing to install. Free during beta.
 
-## Open-source tools
+- [**Remote MCP OAuth leaderboard**](https://nest.scales.baby/mcp-leaderboard/): we asked 30 public MCP servers how to sign in. Of the 26 that ask for a login, 15 passed all five checks. Nest is on the list too.
+- [**MCP checker**](https://nest.scales.baby/mcp-checker/): paste your server's address, get a score and a list of fixes. Free, no sign-up.
+- [Connect Nest to Claude](https://nest.scales.baby/docs/)
 
-All six are MIT licensed. Five have zero runtime dependencies. The server starter has two.
+### [Hoard](https://hoard.scales.baby)
 
-| Tool | What it does |
-| --- | --- |
-| [mcp-connector-certifier](https://github.com/scales-baby/mcp-connector-certifier) | Runs 57 checks on your remote MCP server before you submit it to Claude's Connectors Directory |
-| [remote-mcp-oauth-starter](https://github.com/scales-baby/remote-mcp-oauth-starter) | Template for a remote MCP server with OAuth 2.1 sign-in, ready for Claude |
-| [mcp-certify-action](https://github.com/scales-baby/mcp-certify-action) | Runs the same checks in GitHub Actions, on every pull request and deploy |
-| [nest-cli](https://github.com/scales-baby/nest-cli) | Your Nest morning brief, focus timer and promises in the terminal |
-| [private-apple-pay-shortcuts](https://github.com/scales-baby/private-apple-pay-shortcuts) | Logs Apple Pay taps on your own iPhone, with a bank alert parser that rejects one-time codes |
-| [breathing-room-calc](https://github.com/scales-baby/breathing-room-calc) | Am I okay until payday? Cash, bills and days in, Roomy, Snug or Tight out |
+Calm payday budgeting for iPhone. See what is still due, what is set aside and what is yours to spend. No account, and no bank login.
+
+- [**13 free calculators**](https://hoard.scales.baby/#guides) that run in your browser. Nothing you type is saved or sent. Start with [Can I afford this?](https://hoard.scales.baby/can-i-afford-this)
+- [Get Hoard on the App Store](https://apps.apple.com/app/id6787685706)
+
+### [SCALES](https://scales.baby)
+
+Home of the Keepers, four small guardians who teach you to spot a scam.
+
+- [**The Keeper Chronicles**](https://scales.baby/read): an interactive novel, six chapters so far.
+- [Scam Lab](https://scales.baby/#lab): meet four common tricks and learn the tell for each.
+
+## Open source
+
+Seven repos, all MIT licensed. Only the server starter has runtime dependencies, and it has two.
+
+| Repo | Release | What it does |
+| --- | --- | --- |
+| [mcp-oauth-benchmark](https://github.com/scales-baby/mcp-oauth-benchmark) | [v1.0.0](https://github.com/scales-baby/mcp-oauth-benchmark/releases/tag/v1.0.0) | The 2026 dataset and report behind the leaderboard: OAuth discovery on 30 remote MCP servers |
+| [mcp-connector-certifier](https://github.com/scales-baby/mcp-connector-certifier) | [v1.1.0](https://github.com/scales-baby/mcp-connector-certifier/releases/tag/v1.1.0) | Runs 57 checks on your remote MCP server, scores it like the leaderboard and writes a README badge |
+| [remote-mcp-oauth-starter](https://github.com/scales-baby/remote-mcp-oauth-starter) | [v1.1.0](https://github.com/scales-baby/remote-mcp-oauth-starter/releases/tag/v1.1.0) | GitHub template for a remote MCP server with OAuth 2.1 sign-in. Passes 57 of 57 checks |
+| [nest-cli](https://github.com/scales-baby/nest-cli) | [v1.1.0](https://github.com/scales-baby/nest-cli/releases/tag/v1.1.0) | Nest in your terminal. `nest init` connects an AI app and `nest doctor` checks your setup |
+| [mcp-certify-action](https://github.com/scales-baby/mcp-certify-action) | [@v1](https://github.com/scales-baby/mcp-certify-action/releases/tag/v1.0.0) | GitHub Action that checks your MCP server on every pull request and deploy |
+| [breathing-room-calc](https://github.com/scales-baby/breathing-room-calc) | [v1.1.0](https://github.com/scales-baby/breathing-room-calc/releases/tag/v1.1.0) | Am I okay until payday? TypeScript library and CLI with `--can-i-afford` and `--json` |
+| [private-apple-pay-shortcuts](https://github.com/scales-baby/private-apple-pay-shortcuts) | [v1.0.0](https://github.com/scales-baby/private-apple-pay-shortcuts/releases/tag/v1.0.0) | Logs Apple Pay taps to a file you own, using only Apple's Shortcuts app |
 
 ## Copy and run
 
-**Check an MCP server**
+**Score your MCP server like the leaderboard.** Leave out `--summary` to run the full set of checks.
 
 ```sh
-npx --allow-remote=all https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.0.0/mcp-connector-certifier-1.0.0.tgz --url https://your-mcp.example.com/mcp
+npx --allow-remote=all https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.1.0/mcp-connector-certifier-1.1.0.tgz --summary --url YOUR_MCP_URL
 ```
 
-**Start a new MCP server**, or [use the template on GitHub](https://github.com/new?template_owner=scales-baby&template_name=remote-mcp-oauth-starter)
+**Start a new MCP server**
 
 ```sh
 npx degit scales-baby/remote-mcp-oauth-starter my-mcp-server
@@ -45,28 +62,24 @@ npm run dev
 ```yaml
 - uses: scales-baby/mcp-certify-action@v1
   with:
-    url: https://your-mcp.example.com/mcp
+    url: YOUR_MCP_URL
 ```
 
-**See your Nest morning brief**
+**Add Nest to Cursor, then check the setup**
 
 ```sh
-npm install -g --allow-remote=all https://github.com/scales-baby/nest-cli/releases/download/v1.0.0/nest-cli-1.0.0.tgz
-nest login
-nest morning
+npm install -g --allow-remote=all https://github.com/scales-baby/nest-cli/releases/download/v1.1.0/nest-cli-1.1.0.tgz
+nest init --client cursor
+nest doctor
 ```
 
-**Log Apple Pay taps privately**: follow the [iPhone recipes](https://github.com/scales-baby/private-apple-pay-shortcuts#pick-your-path), or get the parser
+**See what a purchase does to your days until payday**
 
 ```sh
-git clone https://github.com/scales-baby/private-apple-pay-shortcuts.git
+npx --allow-remote=all https://github.com/scales-baby/breathing-room-calc/releases/download/v1.1.0/breathing-room-calc-1.1.0.tgz --cash 2400 --bills 1450,60,48 --days 11 --can-i-afford 700
 ```
 
-**Find your breathing room**
-
-```sh
-npx --allow-remote=all https://github.com/scales-baby/breathing-room-calc/releases/download/v1.0.0/breathing-room-calc-1.0.0.tgz --cash 2400 --bills 1450,60,48 --days 11
-```
+**Log Apple Pay taps privately**: follow the [iPhone recipes](https://github.com/scales-baby/private-apple-pay-shortcuts#pick-your-path).
 
 The command line tools need Node 22 or later, and the server starter needs 22.18. npm 12 needs `--allow-remote=all` to install from a GitHub release, and npm 10 and 11 accept it too.
 
