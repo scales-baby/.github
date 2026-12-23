@@ -32,13 +32,13 @@ Seven repos, all MIT licensed. Only the server starter has runtime dependencies,
 
 | Repo | Release | What it does |
 | --- | --- | --- |
-| [mcp-oauth-benchmark](https://github.com/scales-baby/mcp-oauth-benchmark) | [v1.0.0](https://github.com/scales-baby/mcp-oauth-benchmark/releases/tag/v1.0.0) | The 2026 dataset and report behind the leaderboard: OAuth discovery on 30 remote MCP servers |
+| [mcp-oauth-benchmark](https://github.com/scales-baby/mcp-oauth-benchmark) | [v1.0.1](https://github.com/scales-baby/mcp-oauth-benchmark/releases/tag/v1.0.1) | The 2026 dataset and report behind the leaderboard: OAuth discovery on 30 remote MCP servers. [Submit a server](https://github.com/scales-baby/mcp-oauth-benchmark/issues/new?template=submit-server.yml) or [request a re-test](https://github.com/scales-baby/mcp-oauth-benchmark/issues/new?template=retest-server.yml) |
 | [mcp-connector-certifier](https://github.com/scales-baby/mcp-connector-certifier) | [v1.1.0](https://github.com/scales-baby/mcp-connector-certifier/releases/tag/v1.1.0) | Runs 57 checks on your remote MCP server, scores it like the leaderboard and writes a README badge |
 | [remote-mcp-oauth-starter](https://github.com/scales-baby/remote-mcp-oauth-starter) | [v1.1.0](https://github.com/scales-baby/remote-mcp-oauth-starter/releases/tag/v1.1.0) | GitHub template for a remote MCP server with OAuth 2.1 sign-in. Passes 57 of 57 checks |
 | [nest-cli](https://github.com/scales-baby/nest-cli) | [v1.1.0](https://github.com/scales-baby/nest-cli/releases/tag/v1.1.0) | Nest in your terminal. `nest init` connects an AI app and `nest doctor` checks your setup |
-| [mcp-certify-action](https://github.com/scales-baby/mcp-certify-action) | [@v1](https://github.com/scales-baby/mcp-certify-action/releases/tag/v1.0.0) | GitHub Action that checks your MCP server on every pull request and deploy |
+| [mcp-certify-action](https://github.com/scales-baby/mcp-certify-action) | [v1.1.0](https://github.com/scales-baby/mcp-certify-action/releases/tag/v1.1.0) (`@v1`) | GitHub Action that checks your MCP server on every pull request and deploy. Results go in the job summary, and in one updating pull request comment if you turn it on |
 | [breathing-room-calc](https://github.com/scales-baby/breathing-room-calc) | [v1.1.0](https://github.com/scales-baby/breathing-room-calc/releases/tag/v1.1.0) | Am I okay until payday? TypeScript library and CLI with `--can-i-afford` and `--json` |
-| [private-apple-pay-shortcuts](https://github.com/scales-baby/private-apple-pay-shortcuts) | [v1.0.0](https://github.com/scales-baby/private-apple-pay-shortcuts/releases/tag/v1.0.0) | Logs Apple Pay taps to a file you own, using only Apple's Shortcuts app |
+| [private-apple-pay-shortcuts](https://github.com/scales-baby/private-apple-pay-shortcuts) | [v1.1.0](https://github.com/scales-baby/private-apple-pay-shortcuts/releases/tag/v1.1.0) | Logs Apple Pay taps to a file you own, using only Apple's Shortcuts app. Has a [5-minute setup guide](https://github.com/scales-baby/private-apple-pay-shortcuts/blob/v1.1.0/guides/singapore-and-global-banks.md) for Singapore, the US, the UK and Australia |
 
 ## Copy and run
 
@@ -65,6 +65,8 @@ npm run dev
     url: YOUR_MCP_URL
 ```
 
+The job summary lists each result with a link to the rule behind it. To get the same report as a pull request comment, [turn on `comment-on-pr`](https://github.com/scales-baby/mcp-certify-action#comment-on-the-pull-request).
+
 **Add Nest to Cursor, then check the setup**
 
 ```sh
@@ -79,7 +81,7 @@ nest doctor
 npx --allow-remote=all https://github.com/scales-baby/breathing-room-calc/releases/download/v1.1.0/breathing-room-calc-1.1.0.tgz --cash 2400 --bills 1450,60,48 --days 11 --can-i-afford 700
 ```
 
-**Log Apple Pay taps privately**: follow the [iPhone recipes](https://github.com/scales-baby/private-apple-pay-shortcuts#pick-your-path).
+**Log Apple Pay taps privately**: pick your country in the [5-minute setup guide](https://github.com/scales-baby/private-apple-pay-shortcuts/blob/v1.1.0/guides/singapore-and-global-banks.md), or go straight to the [iPhone recipes](https://github.com/scales-baby/private-apple-pay-shortcuts#pick-your-path).
 
 The command line tools need Node 22 or later, and the server starter needs 22.18. npm 12 needs `--allow-remote=all` to install from a GitHub release, and npm 10 and 11 accept it too.
 
