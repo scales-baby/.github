@@ -8,6 +8,8 @@ We make calm apps and a story about small dragons, and we share the tools we bui
 
 Your weekly goals, focus sessions and promises, inside Claude. Nest is a remote MCP server with OAuth sign-in, so there is nothing to install. Free during beta.
 
+Nest is live in Claude's official [Connectors Directory](https://claude.com/docs/connectors/directory), in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.scales-baby%2Fnest/versions/latest) as `io.github.scales-baby/nest`, and on [Glama](https://glama.ai/mcp/connectors/io.github.scales-baby/nest).
+
 - [**Remote MCP OAuth leaderboard**](https://nest.scales.baby/mcp-leaderboard/): we asked 30 public MCP servers how to sign in. Of the 26 that ask for a login, 15 passed all five checks. Nest is on the list too.
 - [**MCP checker**](https://nest.scales.baby/mcp-checker/): paste your server's address, get a score and a list of fixes. Free, no sign-up.
 - [Connect Nest to Claude](https://nest.scales.baby/docs/)
